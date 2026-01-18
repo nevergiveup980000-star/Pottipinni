@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Forever Love | Feb 22, 2026</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* ========================================================================
+        SECTION 1: CORE CSS VARIABLES
+        ========================================================================
+        */
+        :root {
+            --primary-red: #FF4F81;
+            --primary-pink: #FF7EB3;
+            --deep-burgundy: #4A0404;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --font-display: 'Playfair Display', serif;
+            --font-main: 'Poppins', sans-serif;
+            --transition-smooth: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ========================================================================
+        SECTION 2: GLOBAL RESET & LUXURY SCROLLBAR
+        ========================================================================
+        */
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+        body, html {
+            width: 100%; height: 100%;
+            background-color: #0a0002;
+            color: white; font-family: var(--font-main);
+            overflow-x: hidden; scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: var(--primary-red); border-radius: 10px; }
+
+        /* ========================================================================
+        SECTION 3: KEYFRAME LIBRARY (LONG-FORM)
+        ========================================================================
+        */
+        @keyframes floatHeart {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 10px rgba(255, 79, 129, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(255, 79, 129, 0.8); }
+            100% { box-shadow: 0 0 10px rgba(255, 79, 129, 0.4); }
+        }
+
+        /* ========================================================================
+        SECTION 4: LOCK SCREEN (GATEKEEPER)
+        ========================================================================
+        */
+        #password-overlay {
+            position: fixed; inset: 0;
+            background: radial-gradient(circle at center, #2c0005 0%, #000 100%);
+            z-index: 10000; display: flex; align-items: center; justify-content: center;
+            transition: transform 1.2s cubic-bezier(0.85, 0, 0.15, 1);
+        }
+
+        .lock-card {
+            background: var(--glass-bg); backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border); padding: 50px;
+            border-radius: 40px; text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5); width: 90%; max-width: 450px;
+        }
+
+        .lock-card h2 { font-family: var(--font-display); font-size: 2.5rem; margin-bottom: 20px; }
+
+        #pass-field {
+            width: 100%; padding: 15px; background: rgba(0,0,0,0.4);
+            border: 1px solid var(--glass-border); border-radius: 15px;
+            color: white; font-size: 1.2rem; text-align: center;
+            letter-spacing: 5px; margin-bottom: 25px; outline: none;
+        }
+
+        .btn-unlock {
+            background: linear-gradient(135deg, var(--primary-red), var(--primary-pink));
+            border: none; padding: 15px 45px; border-radius: 50px;
+            color: white; font-weight: 700; text-transform: uppercase;
+            cursor: pointer; transition: 0.3s;
+        }
+
+        .btn-unlock:hover { transform: scale(1.1); box-shadow: 0 0 30px var(--primary-red); }
+    </style>
+</head>
+  <body>
+    <div id="cursor-dot" style="position:fixed; top:0; left:0; width:8px; height:8px; background:white; border-radius:50%; z-index:10001; pointer-events:none;"></div>
+    <div id="cursor-outline" style="position:fixed; top:0; left:0; width:40px; height:40px; border:2px solid var(--primary-red); border-radius:50%; z-index:10000; pointer-events:none; transition:transform 0.1s;"></div>
+
+    <div id="password-overlay">
+        <div class="lock-card">
+            <h2>Access the Heart</h2>
+            <p style="margin-bottom:20px; opacity:0.7;">Enter Our Secret Date (DDMMYYYY)</p>
+            <input type="password" id="pass-field" placeholder="••••••••" maxlength="8">
+            <button class="btn-unlock" onclick="validatePassword()">Unlock My World</button>
+            <p id="lock-error" style="color:#ff4f81; margin-top:15px; opacity:0;">Wrong password, my love! ❤️</p>
+        </div>
+    </div>
+
+    <main id="main-site-content" style="display:none; opacity:0;">
+        
+        <nav style="position:fixed; top:20px; left:50%; transform:translateX(-50%); width:90%; max-width:1000px; background:var(--glass-bg); backdrop-filter:blur(10px); border:1px solid var(--glass-border); border-radius:100px; padding:15px 40px; display:flex; justify-content:space-between; align-items:center; z-index:9000;">
+            <div style="font-family:var(--font-display); font-weight:700; font-size:1.5rem; color:var(--primary-red);">Forever & Always</div>
+            <ul style="display:flex; list-style:none; gap:25px;">
+                <li><a href="#home" style="text-decoration:none; color:white; font-size:0.8rem; text-transform:uppercase; letter-spacing:1px;">Home</a></li>
+                <li><a href="#memories" style="text-decoration:none; color:white; font-size:0.8rem; text-transform:uppercase; letter-spacing:1px;">Memories</a></li>
+                <li><a href="#game" style="text-decoration:none; color:white; font-size:0.8rem; text-transform:uppercase; letter-spacing:1px;">Play</a></li>
+                <li><a href="#reasons" style="text-decoration:none; color:white; font-size:0.8rem; text-transform:uppercase; letter-spacing:1px;">Reasons</a></li>
+            </ul>
+        </nav>
+
+        <section id="home" style="height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; position:relative; overflow:hidden;">
+            <div style="z-index:10;">
+                <h3 id="hero-sub" style="font-family:Lora,serif; font-size:2rem; color:var(--primary-pink); margin-bottom:10px; opacity:0;">Happiest Birthday</h3>
+                <h1 id="hero-main" style="font-family:var(--font-display); font-size:6rem; line-height:1; margin-bottom:20px; opacity:0;">My Beautiful <br><span style="color:var(--primary-red);">Queen</span></h1>
+                <p id="hero-desc" style="max-width:600px; margin:0 auto 40px; color:#ddd; opacity:0;">A cinematic journey through our beautiful story, dedicated solely to you.</p>
+                <div id="hero-btn-wrap" style="opacity:0;">
+                    <a href="#memories" class="btn-unlock" style="text-decoration:none; display:inline-block;">Begin the Journey</a>
+                </div>
+            </div>
+            <canvas id="hero-canvas" style="position:absolute; inset:0; z-index:1; pointer-events:none;"></canvas>
+        </section>
+              <section id="memories" style="padding: 150px 0; background: linear-gradient(to bottom, #0a0002, #1a0004); position: relative;">
+            <div class="memories-header" style="text-align: center; margin-bottom: 100px;">
+                <h2 style="font-family: var(--font-display); font-size: 4rem; margin-bottom: 20px; background: linear-gradient(to right, #ffffff, var(--primary-pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Our Beautiful Journey</h2>
+                <div style="width: 100px; height: 3px; background: var(--primary-red); margin: 0 auto; border-radius: 10px;"></div>
+            </div>
+
+            <div class="timeline-container" style="position: relative; width: 90%; max-width: 1200px; margin: 0 auto;">
+                <div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,0.1); transform: translateX(-50%);"></div>
+
+                <div class="timeline-item" style="display: flex; justify-content: flex-start; width: 100%; margin-bottom: 150px; position: relative;">
+                    <div class="memory-card left" style="width: 45%; background: var(--glass-bg); backdrop-filter: blur(15px); border: 1px solid var(--glass-border); padding: 30px; border-radius: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); transform: perspective(1000px) rotateY(10deg); opacity: 0;">
+                        <div style="width: 100%; height: 250px; overflow: hidden; border-radius: 20px; margin-bottom: 20px;">
+                            <img src="https://picsum.photos/600/400?random=11" alt="First Meeting" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <h3 style="font-family: var(--font-display); font-size: 1.8rem; color: var(--primary-red); margin-bottom: 15px;">The First Chapter</h3>
+                        <p style="font-weight: 300; line-height: 1.6; color: #eee;">ఆ క్షణం నాకు ఇంకా గుర్తుంది. నీ కళ్ళు చూసినప్పుడు నా ప్రపంచం ఒక్కసారిగా ఆగిపోయింది. మన అందమైన కథకి అది ఒక అద్భుతమైన ఆరంభం.</p>
+                        <span style="display: block; margin-top: 20px; font-weight: 700; color: rgba(255,255,255,0.3);">SEPTEMBER 2023</span>
+                    </div>
+                    <div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; background: var(--primary-red); border: 5px solid #0a0002; border-radius: 50%; box-shadow: 0 0 15px var(--primary-red); z-index: 5;"></div>
+                </div>
+
+                <div class="timeline-item" style="display: flex; justify-content: flex-end; width: 100%; margin-bottom: 150px; position: relative;">
+                    <div class="memory-card right" style="width: 45%; background: var(--glass-bg); backdrop-filter: blur(15px); border: 1px solid var(--glass-border); padding: 30px; border-radius: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); transform: perspective(1000px) rotateY(-10deg); opacity: 0;">
+                        <div style="width: 100%; height: 250px; overflow: hidden; border-radius: 20px; margin-bottom: 20px;">
+                            <img src="https://picsum.photos/600/400?random=12" alt="First Date" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <h3 style="font-family: var(--font-display); font-size: 1.8rem; color: var(--primary-pink); margin-bottom: 15px;">City Lights & You</h3>
+                        <p style="font-weight: 300; line-height: 1.6; color: #eee;">ఆ రోజు కురిసిన వర్షం, నీతో గడిపిన ఆ కాఫీ టైమ్.. ప్రపంచాన్ని మరిచిపోయి మనం మాట్లాడుకున్న ఆ క్షణాలు ఎప్పటికీ నా గుండెల్లో భద్రంగా ఉంటాయి.</p>
+                        <span style="display: block; margin-top: 20px; font-weight: 700; color: rgba(255,255,255,0.3);">OCTOBER 2023</span>
+                    </div>
+                    <div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; background: var(--primary-pink); border: 5px solid #0a0002; border-radius: 50%; box-shadow: 0 0 15px var(--primary-pink); z-index: 5;"></div>
+                </div>
+
+                <div class="timeline-item" style="display: flex; justify-content: flex-start; width: 100%; margin-bottom: 150px; position: relative;">
+                    <div class="memory-card left" style="width: 45%; background: var(--glass-bg); backdrop-filter: blur(15px); border: 1px solid var(--glass-border); padding: 30px; border-radius: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); transform: perspective(1000px) rotateY(10deg); opacity: 0;">
+                        <div style="width: 100%; height: 250px; overflow: hidden; border-radius: 20px; margin-bottom: 20px;">
+                            <img src="https://picsum.photos/600/400?random=13" alt="Vacation" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <h3 style="font-family: var(--font-display); font-size: 1.8rem; color: var(--primary-red); margin-bottom: 15px;">The Great Escape</h3>
+                        <p style="font-weight: 300; line-height: 1.6; color: #eee;">కొత్త ప్రదేశాలు, కొత్త జ్ఞాపకాలు.. నీతో ప్రయాణం అంటేనే ఒక కల. మనం కలిసి చూసిన ఆ సూర్యాస్తమయం మళ్ళీ మళ్ళీ చూడాలనిపిస్తుంది.</p>
+                        <span style="display: block; margin-top: 20px; font-weight: 700; color: rgba(255,255,255,0.3);">JULY 2024</span>
+                    </div>
+                    <div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; background: var(--primary-red); border: 5px solid #0a0002; border-radius: 50%; box-shadow: 0 0 15px var(--primary-red); z-index: 5;"></div>
+                </div>
+            </div>
+              </section>
+              <section id="game" style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at center, #2c0005 0%, #0a0002 100%); position: relative; overflow: hidden;">
+            
+            <div style="position: absolute; top: -100px; right: -100px; width: 300px; height: 300px; background: var(--primary-red); filter: blur(150px); opacity: 0.2; pointer-events: none;"></div>
+            <div style="position: absolute; bottom: -100px; left: -100px; width: 300px; height: 300px; background: var(--primary-pink); filter: blur(150px); opacity: 0.2; pointer-events: none;"></div>
+
+            <div class="game-content" style="z-index: 10; text-align: center;">
+                <h2 style="font-family: var(--font-display); font-size: 3.5rem; margin-bottom: 10px; color: white; text-shadow: 0 0 20px rgba(255, 79, 129, 0.5);">Beat Me In Love</h2>
+                <p style="font-family: var(--font-main); font-weight: 300; letter-spacing: 2px; color: var(--primary-pink); margin-bottom: 50px;">Can you win my heart? (X is ❤️, O is 💍)</p>
+
+                <div class="ttt-grid" id="ttt-board" style="display: grid; grid-template-columns: repeat(3, 100px); grid-template-rows: repeat(3, 100px); gap: 15px; background: var(--glass-bg); padding: 20px; border-radius: 30px; border: 1px solid var(--glass-border); backdrop-filter: blur(10px); box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+                    <div class="ttt-cell" data-index="0" style="background: rgba(255,255,255,0.05); border-radius: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.05);"></div>
+                    <div class="ttt-cell" data-index="1" style="background: rgba(255,255,255,0.05); border-radius: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.05);"></div>
+                    <div class="ttt-cell" data-index="2" style="background: rgba(255,255,255,0.05); border-radius: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.05);"></div>
+                    <div class="ttt-cell" data-index="3" style="background: rgba(255,255,255,0.05); border-radius: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.05);"></div>
+                    <div class="ttt-cell" data-index="4" style="background: rgba(255,255,255,0.05); border-radius: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.05);"></div>
+                    <div class="ttt-cell" data-index="5" style="background: rgba(255,255,255,0.05); border-radius: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.05);"></div>
+                    <div class="ttt-cell" data-index="6" style="background: rgba(255,255,255,0.05); border-radius: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.05);"></div>
+                    <div class="ttt-cell" data-index="7" style="background: rgba(255,255,255,0.05); border-radius: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.05);"></div>
+                    <div class="ttt-cell" data-index="8" style="background: rgba(255,255,255,0.05); border-radius: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.05);"></div>
+                </div>
+
+                <div id="ttt-status" style="margin-top: 30px; font-family: Lora, serif; font-style: italic; font-size: 1.5rem; color: white; height: 40px;">Your Turn, Queen! ❤️</div>
+                <button onclick="resetTTT()" style="margin-top: 20px; background: transparent; border: 1px solid var(--primary-red); color: white; padding: 10px 30px; border-radius: 100px; cursor: pointer; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; transition: 0.3s;">Restart Game</button>
+            </div>
+        </section>
+
+        <style>
+            .ttt-cell:hover {
+                background: rgba(255, 79, 129, 0.1) !important;
+                border-color: var(--primary-red) !important;
+                box-shadow: inset 0 0 15px rgba(255, 79, 129, 0.2);
+            }
+            .ttt-cell.won {
+                background: var(--primary-red) !important;
+                color: white !important;
+                animation: pulseGlow 1.5s infinite;
+            }
+        </style>
+              <section id="reasons" style="padding: 150px 0; background: #0a0002; position: relative;">
+            
+            <div class="reasons-header" style="text-align: center; margin-bottom: 80px;">
+                <h2 style="font-family: var(--font-display); font-size: 3.5rem; color: white;">Infinite Reasons</h2>
+                <p style="font-family: var(--font-main); color: var(--primary-pink); letter-spacing: 3px; margin-top: 10px;">Why you are my everything</p>
+            </div>
+
+            <div class="reasons-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; width: 90%; max-width: 1200px; margin: 0 auto; perspective: 1000px;">
+                
+                <div class="reason-card" onmousemove="tiltCard(event, this)" onmouseleave="resetCard(this)" style="background: var(--glass-bg); backdrop-filter: blur(15px); border: 1px solid var(--glass-border); padding: 50px; border-radius: 40px; text-align: center; transition: transform 0.1s ease, box-shadow 0.3s ease; transform-style: preserve-3d; position: relative;">
+                    <div style="font-size: 4rem; margin-bottom: 20px; transform: translateZ(50px);">🌟</div>
+                    <h3 style="font-family: var(--font-display); font-size: 2rem; color: var(--primary-red); margin-bottom: 15px; transform: translateZ(40px);">Your Brilliance</h3>
+                    <p style="font-weight: 300; line-height: 1.7; color: #ccc; transform: translateZ(30px);">నీ తెలివితేటలు, సమస్యలను నువ్వు పరిష్కరించే విధానం నన్ను ఎప్పుడూ ఆశ్చర్యపరుస్తాయి. నువ్వు నాకు గొప్ప స్ఫూర్తి.</p>
+                </div>
+
+                <div class="reason-card" onmousemove="tiltCard(event, this)" onmouseleave="resetCard(this)" style="background: var(--glass-bg); backdrop-filter: blur(15px); border: 1px solid var(--glass-border); padding: 50px; border-radius: 40px; text-align: center; transition: transform 0.1s ease, box-shadow 0.3s ease; transform-style: preserve-3d; position: relative;">
+                    <div style="font-size: 4rem; margin-bottom: 20px; transform: translateZ(50px);">🌸</div>
+                    <h3 style="font-family: var(--font-display); font-size: 2rem; color: var(--primary-pink); margin-bottom: 15px; transform: translateZ(40px);">Your Kind Soul</h3>
+                    <p style="font-weight: 300; line-height: 1.7; color: #ccc; transform: translateZ(30px);">నీ మనసు చాలా స్వచ్ఛమైనది. ఇతరుల పట్ల నువ్వు చూపే ప్రేమ, జాలి నిన్ను అందరికంటే ప్రత్యేకం చేస్తాయి.</p>
+                </div>
+
+                <div class="reason-card" onmousemove="tiltCard(event, this)" onmouseleave="resetCard(this)" style="background: var(--glass-bg); backdrop-filter: blur(15px); border: 1px solid var(--glass-border); padding: 50px; border-radius: 40px; text-align: center; transition: transform 0.1s ease, box-shadow 0.3s ease; transform-style: preserve-3d; position: relative;">
+                    <div style="font-size: 4rem; margin-bottom: 20px; transform: translateZ(50px);">🔥</div>
+                    <h3 style="font-family: var(--font-display); font-size: 2rem; color: var(--primary-red); margin-bottom: 15px; transform: translateZ(40px);">Your Passion</h3>
+                    <p style="font-weight: 300; line-height: 1.7; color: #ccc; transform: translateZ(30px);">నీ పని పట్ల, నీ లక్ష్యాల పట్ల నీకున్న అంకితభావం నన్ను ప్రతిరోజూ మెరుగుపరుచుకోవాలని కోరుకునేలా చేస్తుంది.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <style>
+            .reason-card:hover {
+                box-shadow: 0 20px 50px rgba(255, 79, 129, 0.2);
+                border-color: var(--primary-red);
+            }
+        </style>
+              <section id="countdown-section" style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at center, #1a0002 0%, #000 100%); position: relative; overflow: hidden;">
+            
+            <div class="countdown-header" style="text-align: center; margin-bottom: 60px; z-index: 10;">
+                <h2 style="font-family: var(--font-display); font-size: 3.5rem; color: white; letter-spacing: 5px;">Counting Down To Your Day</h2>
+                <p style="font-family: var(--font-main); color: var(--primary-red); font-weight: 300; letter-spacing: 2px;">The moment our world celebrates you</p>
+            </div>
+
+            <div class="timer-container" style="display: flex; gap: 30px; justify-content: center; align-items: center; flex-wrap: wrap; z-index: 10;">
+                
+                <div class="timer-unit" style="text-align: center;">
+                    <div class="flip-card-3d" id="days-card" style="position: relative; width: 120px; height: 160px; perspective: 1000px;">
+                        <div class="flip-card-inner" style="position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);">
+                            <div class="flip-front" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 4rem; font-weight: 900; color: white; box-shadow: 0 15px 35px rgba(0,0,0,0.5);">00</div>
+                            <div class="flip-back" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: var(--primary-red); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 4rem; font-weight: 900; color: white; transform: rotateX(180deg);">00</div>
+                        </div>
+                    </div>
+                    <span style="display: block; margin-top: 15px; letter-spacing: 3px; font-size: 0.9rem; color: var(--primary-pink); font-weight: 600;">DAYS</span>
+                </div>
+
+                <div class="timer-unit" style="text-align: center;">
+                    <div class="flip-card-3d" id="hours-card" style="position: relative; width: 120px; height: 160px; perspective: 1000px;">
+                        <div class="flip-card-inner" style="position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);">
+                            <div class="flip-front" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 4rem; font-weight: 900; color: white; box-shadow: 0 15px 35px rgba(0,0,0,0.5);">00</div>
+                            <div class="flip-back" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: var(--primary-red); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 4rem; font-weight: 900; color: white; transform: rotateX(180deg);">00</div>
+                        </div>
+                    </div>
+                    <span style="display: block; margin-top: 15px; letter-spacing: 3px; font-size: 0.9rem; color: var(--primary-pink); font-weight: 600;">HOURS</span>
+                </div>
+
+                <div class="timer-unit" style="text-align: center;">
+                    <div class="flip-card-3d" id="minutes-card" style="position: relative; width: 120px; height: 160px; perspective: 1000px;">
+                        <div class="flip-card-inner" style="position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);">
+                            <div class="flip-front" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 4rem; font-weight: 900; color: white; box-shadow: 0 15px 35px rgba(0,0,0,0.5);">00</div>
+                            <div class="flip-back" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: var(--primary-red); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 4rem; font-weight: 900; color: white; transform: rotateX(180deg);">00</div>
+                        </div>
+                    </div>
+                    <span style="display: block; margin-top: 15px; letter-spacing: 3px; font-size: 0.9rem; color: var(--primary-pink); font-weight: 600;">MINUTES</span>
+                </div>
+
+                <div class="timer-unit" style="text-align: center;">
+                    <div class="flip-card-3d" id="seconds-card" style="position: relative; width: 120px; height: 160px; perspective: 1000px;">
+                        <div class="flip-card-inner" style="position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);">
+                            <div class="flip-front" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 4rem; font-weight: 900; color: white; box-shadow: 0 15px 35px rgba(0,0,0,0.5);">00</div>
+                            <div class="flip-back" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: var(--primary-red); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 4rem; font-weight: 900; color: white; transform: rotateX(180deg);">00</div>
+                        </div>
+                    </div>
+                    <span style="display: block; margin-top: 15px; letter-spacing: 3px; font-size: 0.9rem; color: var(--primary-pink); font-weight: 600;">SECONDS</span>
+                </div>
+            </div>
+
+            <div id="timer-particles" style="position: absolute; inset: 0; pointer-events: none;"></div>
+              </section>
+              <section id="letters-section" style="min-height: 100vh; padding: 150px 10%; background-color: #fffafa; color: #2c0005; position: relative; overflow: hidden;">
+            
+            <div style="position: absolute; top: 20px; right: 20px; width: 150px; height: 150px; background: url('https://cdn-icons-png.flaticon.com/512/833/833472.png'); background-size: contain; opacity: 0.1; pointer-events: none;"></div>
+            <div style="position: absolute; bottom: 50px; left: 50px; width: 100px; height: 100px; background: rgba(139, 69, 19, 0.05); border-radius: 50%; filter: blur(10px);"></div>
+
+            <div class="letter-wrapper" style="max-width: 900px; margin: 0 auto; background-color: #ffffff; padding: 80px; border-radius: 5px; box-shadow: 10px 10px 40px rgba(0,0,0,0.1); position: relative; transform: rotate(-1deg); border-left: 10px solid var(--primary-red);">
+                
+                <div class="letter-header" style="border-bottom: 1px solid #eee; padding-bottom: 20px; margin-bottom: 40px; display: flex; justify-content: space-between; align-items: baseline;">
+                    <h3 style="font-family: var(--font-cursive); font-size: 2.2rem; color: #8b0000; margin: 0;">To My Dearest...</h3>
+                    <span style="font-family: var(--font-main); font-size: 0.9rem; color: #666; letter-spacing: 2px;">22 FEBRUARY 2026</span>
+                </div>
+
+                <div id="typewriter-text" style="font-family: var(--font-cursive); font-size: 1.6rem; line-height: 2.2; min-height: 500px; color: #333; position: relative;">
+                    </div>
+
+                <div class="letter-footer" style="text-align: right; margin-top: 60px; padding-top: 30px; border-top: 1px solid #f9f9f9;">
+                    <p style="font-family: var(--font-cursive); font-size: 1.4rem; color: #666; margin-bottom: 5px;">Yours Forever & Always,</p>
+                    <p id="signature" style="font-family: var(--font-cursive); font-size: 2.5rem; font-weight: 700; color: var(--primary-red); margin: 0; opacity: 0; transition: opacity 2s ease-in;">[Your Name]</p>
+                </div>
+
+                <div id="letter-hearts" style="position: absolute; inset: 0; pointer-events: none;"></div>
+            </div>
+            
+            <style>
+                #typewriter-text::after {
+                    content: '|';
+                    animation: blink 0.7s infinite;
+                    color: var(--primary-red);
+                    font-weight: 100;
+                }
+                @keyframes blink {
+                    0%, 100% { opacity: 1; }
+                    50% { opacity: 0; }
+                }
+            </style>
+              </section>
+              <section id="gallery" style="min-height: 200vh; padding: 150px 0; background: radial-gradient(circle, #2c0005 0%, #000 100%); perspective: 3000px; overflow: hidden;">
+            
+            <div class="gallery-header" style="text-align: center; margin-bottom: 120px; z-index: 10; position: relative;">
+                <h2 style="font-family: var(--font-display); font-size: 4rem; color: white; text-shadow: 0 0 30px var(--primary-red);">The Memory Vault</h2>
+                <p style="font-family: var(--font-main); color: var(--primary-pink); letter-spacing: 5px; text-transform: uppercase; font-size: 0.8rem; margin-top: 20px;">Scroll to rotate the carousel of our lives</p>
+            </div>
+
+            <div id="carousel-3d-heavy" style="position: relative; width: 350px; height: 450px; margin: 0 auto; transform-style: preserve-3d; transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1);">
+                
+                <div class="polaroid-frame" style="position: absolute; width: 350px; height: 450px; background: white; padding: 20px 20px 80px 20px; box-shadow: 0 15px 50px rgba(0,0,0,0.8); backface-visibility: hidden; border: 1px solid #ddd; transform: rotateY(0deg) translateZ(800px);">
+                    <img src="https://picsum.photos/400/400?random=21" alt="Memory 1" style="width: 100%; height: 100%; object-fit: cover; filter: sepia(0.2) contrast(1.1);">
+                    <p style="color: #333; font-family: var(--font-cursive); font-size: 1.8rem; text-align: center; margin-top: 25px;">Our First Date</p>
+                </div>
+
+                <div class="polaroid-frame" style="position: absolute; width: 350px; height: 450px; background: white; padding: 20px 20px 80px 20px; box-shadow: 0 15px 50px rgba(0,0,0,0.8); backface-visibility: hidden; border: 1px solid #ddd; transform: rotateY(36deg) translateZ(800px);">
+                    <img src="https://picsum.photos/400/400?random=22" alt="Memory 2" style="width: 100%; height: 100%; object-fit: cover; filter: sepia(0.2) contrast(1.1);">
+                    <p style="color: #333; font-family: var(--font-cursive); font-size: 1.8rem; text-align: center; margin-top: 25px;">Beach Sunset</p>
+                </div>
+
+                <div class="polaroid-frame" style="position: absolute; width: 350px; height: 450px; background: white; padding: 20px 20px 80px 20px; box-shadow: 0 15px 50px rgba(0,0,0,0.8); backface-visibility: hidden; border: 1px solid #ddd; transform: rotateY(72deg) translateZ(800px);">
+                    <img src="https://picsum.photos/400/400?random=23" alt="Memory 3" style="width: 100%; height: 100%; object-fit: cover; filter: sepia(0.2) contrast(1.1);">
+                    <p style="color: #333; font-family: var(--font-cursive); font-size: 1.8rem; text-align: center; margin-top: 25px;">Midnight Coffee</p>
+                </div>
+
+                <div class="polaroid-frame" style="position: absolute; width: 350px; height: 450px; background: white; padding: 20px 20px 80px 20px; box-shadow: 0 15px 50px rgba(0,0,0,0.8); backface-visibility: hidden; border: 1px solid #ddd; transform: rotateY(108deg) translateZ(800px);">
+                    <img src="https://picsum.photos/400/400?random=24" alt="Memory 4" style="width: 100%; height: 100%; object-fit: cover; filter: sepia(0.2) contrast(1.1);">
+                    <p style="color: #333; font-family: var(--font-cursive); font-size: 1.8rem; text-align: center; margin-top: 25px;">Summer Trip</p>
+                </div>
+
+                </div>
+
+            <style>
+                .polaroid-frame:hover {
+                    border-color: var(--primary-red);
+                    box-shadow: 0 0 50px rgba(255, 79, 129, 0.4);
+                    z-index: 100;
+                    transform: scale(1.1) !important;
+                    transition: transform 0.3s ease;
+                }
+            </style>
+        </section>
+
+        <div id="music-dock" style="position: fixed; bottom: 40px; left: 40px; z-index: 9999; display: flex; align-items: center; gap: 20px; background: var(--glass-bg); backdrop-filter: blur(15px); padding: 15px 25px; border-radius: 100px; border: 1px solid var(--glass-border); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <div style="display: flex; flex-direction: column;">
+                <span style="font-size: 0.6rem; letter-spacing: 2px; opacity: 0.6; color: white;">NOW PLAYING</span>
+                <span style="font-size: 0.9rem; font-weight: 600; color: var(--primary-pink);">A Thousand Years...</span>
+            </div>
+            <button id="play-pause-btn" onclick="toggleAudio()" style="background: var(--primary-red); border: none; width: 45px; height: 45px; border-radius: 50%; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; transition: 0.3s;">
+                <span id="play-icon">▶</span>
+            </button>
+            <audio id="bg-audio" loop>
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+              <section id="celebrate" style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #000; position: relative; overflow: hidden;">
+            
+            <canvas id="fireworks-canvas" style="position: absolute; inset: 0; z-index: 1; pointer-events: none;"></canvas>
+
+            <div class="finale-content" style="z-index: 10; text-align: center; background: var(--glass-bg); backdrop-filter: blur(20px); padding: 60px; border-radius: 50px; border: 1px solid var(--glass-border); box-shadow: 0 0 50px rgba(255, 79, 129, 0.3);">
+                <h2 style="font-family: var(--font-display); font-size: 5rem; color: white; margin-bottom: 20px; animation: pulseGlow 2s infinite;">Happy Birthday!</h2>
+                <p style="font-family: var(--font-main); font-size: 1.5rem; color: var(--primary-pink); letter-spacing: 5px; margin-bottom: 40px;">TO THE MOST AMAZING WOMAN IN THE WORLD</p>
+                
+                <button class="glowing-btn" onclick="triggerMegaFireworks()" style="background: var(--primary-red); color: white; border: none; padding: 20px 60px; border-radius: 100px; font-size: 1.2rem; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 3px; box-shadow: 0 0 30px var(--primary-red); transition: transform 0.3s ease;">Light Up The Sky</button>
+            </div>
+
+            <div id="heart-sparkles" style="position: absolute; inset: 0; pointer-events: none;"></div>
+
+            <div style="position: absolute; bottom: 30px; width: 100%; text-align: center; opacity: 0.5;">
+                <p style="font-size: 0.8rem; letter-spacing: 2px;">© 2026 | Built with all my heart for my queen</p>
+            </div>
+        </section>
+
+        <style>
+            .glowing-btn:hover {
+                transform: scale(1.1);
+                box-shadow: 0 0 60px var(--primary-red);
+                background: var(--primary-pink);
+            }
+            /* Fireworks particle animation helper classes */
+            .particle {
+                position: absolute;
+                border-radius: 50%;
+                pointer-events: none;
+            }
+        </style>
+          <script>
+        // 1. GLOBAL STATE MANAGEMENT (Verbose Definitions)
+        const APP_CONFIG = {
+            targetDate: "2026-02-22T00:00:00",
+            secretKey: "22022026",
+            isUnlocked: false,
+            particlesCount: 150,
+            autoPlayMusic: false,
+            version: "2.0.26-Premium"
+        };
+
+        // 2. CUSTOM CURSOR LOGIC (Desktop/Mobile Adaptive)
+        const dot = document.getElementById('cursor-dot');
+        const outline = document.getElementById('cursor-outline');
+
+        window.addEventListener('mousemove', (e) => {
+            if (window.innerWidth > 768) {
+                gsap.to(dot, { x: e.clientX, y: e.clientY, duration: 0.1 });
+                gsap.to(outline, { x: e.clientX - 16, y: e.clientY - 16, duration: 0.3 });
+            }
+        });
+
+        // 3. ENHANCED PASSWORD & ANTI-BYPASS SYSTEM
+        function validatePassword() {
+            const input = document.getElementById("pass-field");
+            const overlay = document.getElementById("password-overlay");
+            const content = document.getElementById("main-site-content");
+            const errorMsg = document.getElementById("lock-error");
+
+            if (input.value === APP_CONFIG.secretKey) {
+                APP_CONFIG.isUnlocked = true;
+                
+                // Success Animation Sequence
+                gsap.to(".lock-card", { 
+                    scale: 0.8, 
+                    opacity: 0, 
+                    duration: 0.5, 
+                    ease: "back.in" 
+                });
+
+                gsap.to(overlay, { 
+                    y: "-100%", 
+                    duration: 1.2, 
+                    delay: 0.3, 
+                    ease: "expo.inOut",
+                    onComplete: () => {
+                        overlay.style.display = "none";
+                        content.style.display = "block";
+                        initFullSiteExperience(); // తదుపరి ఫంక్షన్లను పిలుస్తుంది
+                    }
+                });
+
+                // Confetti Burst on Success
+                confetti({
+                    particleCount: 150,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#FF4F81', '#FF7EB3', '#ffffff']
+                });
+
+            } else {
+                // Shake & Error Logic
+                input.value = "";
+                errorMsg.style.opacity = "1";
+                gsap.fromTo(".lock-card", 
+                    { x: -10 }, 
+                    { x: 10, duration: 0.1, repeat: 5, yoyo: true, onComplete: () => {
+                        gsap.to(errorMsg, { opacity: 0, duration: 2, delay: 1 });
+                    }}
+                );
+            }
+        }
+
+        // 4. HERO SECTION ANIMATION ENGINE
+        function initFullSiteExperience() {
+            const tl = gsap.timeline();
+            
+            content.style.opacity = "1";
+            
+            tl.to("#hero-sub", { opacity: 1, y: -20, duration: 1, ease: "power3.out" })
+              .to("#hero-main", { opacity: 1, y: -20, duration: 1, ease: "power3.out" }, "-=0.5")
+              .to("#hero-desc", { opacity: 1, y: -20, duration: 1, ease: "power3.out" }, "-=0.5")
+              .to("#hero-btn-wrap", { opacity: 1, y: -20, duration: 1, ease: "power3.out" }, "-=0.5");
+
+            // Start background systems
+            initHeroParticles();
+            startGlobalCountdown();
+            initPolaroidVault();
+        }
+
+        // 5. HERO PARTICLES (CANVAS ENGINE)
+        function initHeroParticles() {
+            const canvas = document.getElementById('hero-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            for(let i=0; i<APP_CONFIG.particlesCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 1,
+                    speedX: Math.random() * 1 - 0.5,
+                    speedY: Math.random() * 1 - 0.5,
+                    opacity: Math.random() * 0.5 + 0.2
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.speedX;
+                    p.y += p.speedY;
+                    if(p.x > canvas.width) p.x = 0;
+                    if(p.y > canvas.height) p.y = 0;
+                    
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 79, 129, ${p.opacity})`;
+                    ctx.fill();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+          </script>
+              /* ========================================================================
+           JAVASCRIPT SECTION 10 (B): THE INTELLIGENCE LAYER
+           ======================================================================== */
+
+        // 6. 3D FLIP TIMER LOGIC (THE HEARTBEAT)
+        function startGlobalCountdown() {
+            const target = new Date(APP_CONFIG.targetDate).getTime();
+
+            const timerInterval = setInterval(() => {
+                const now = new Date().getTime();
+                const diff = target - now;
+
+                if (diff <= 0) {
+                    clearInterval(timerInterval);
+                    handleBirthdayArrival();
+                    return;
+                }
+
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+                updateFlipCard('days-card', d);
+                updateFlipCard('hours-card', h);
+                updateFlipCard('minutes-card', m);
+                updateFlipCard('seconds-card', s);
+            }, 1000);
+        }
+
+        function updateFlipCard(id, value) {
+            const card = document.querySelector(`#${id} .flip-card-inner`);
+            const front = document.querySelector(`#${id} .flip-front`);
+            const back = document.querySelector(`#${id} .flip-back`);
+            const formattedValue = value < 10 ? `0${value}` : value;
+
+            if (front.innerText !== formattedValue.toString()) {
+                back.innerText = formattedValue;
+                card.style.transform = "rotateX(180deg)";
+                
+                setTimeout(() => {
+                    front.innerText = formattedValue;
+                    card.style.transition = "none";
+                    card.style.transform = "rotateX(0deg)";
+                    setTimeout(() => {
+                        card.style.transition = "transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)";
+                    }, 50);
+                }, 600);
+            }
+        }
+
+        // 7. LOVE LETTER TYPEWRITER ENGINE
+        const letterText = "మరువలేని నా ప్రియమైన [Her Name] కి, \n\nఈ వెబ్‌సైట్ కేవలం కోడ్ కాదు, నీపై నాకున్న అనంతమైన ప్రేమకు ఒక చిన్న ప్రతిరూపం. నీ నవ్వు నా ప్రపంచానికి వెలుగు, నీ మాటలు నా గుండెకి ధైర్యం. మనం కలిసి గడిపిన ప్రతి క్షణం ఒక అద్భుతం. \n\nఈ పుట్టినరోజున నేను నీకు ఇచ్చే ప్రామిస్ ఒకటే... కాలం మారుతున్నా, లోకం మారుతున్నా, నీ పక్కన ఉండే నా ప్రేమ మాత్రం ఎప్పటికీ మారదు. నువ్వు నా దేవతవు, నా ప్రపంచానివి. \n\nపుట్టినరోజు శుభాకాంక్షలు బంగారం! ❤️";
+
+        let letterIndex = 0;
+        function startTypewriter() {
+            const container = document.getElementById("typewriter-text");
+            if (letterIndex < letterText.length) {
+                container.innerHTML += letterText.charAt(letterIndex) === "\n" ? "<br>" : letterText.charAt(letterIndex);
+                letterIndex++;
+                setTimeout(startTypewriter, 50);
+            } else {
+                document.getElementById("signature").style.opacity = "1";
+            }
+        }
+
+        // 8. TIC-TAC-TOE AI (LOVE GAME LOGIC)
+        let board = ["", "", "", "", "", "", "", "", ""];
+        const winConditions = [[0,1,2], [3,4,5], [6,7,8], [0,3,6], [1,4,7], [2,5,8], [0,4,8], [2,4,6]];
+
+        document.querySelectorAll('.ttt-cell').forEach(cell => {
+            cell.addEventListener('click', (e) => {
+                const idx = e.target.getAttribute('data-index');
+                if (board[idx] === "" && APP_CONFIG.isUnlocked) {
+                    makeMove(idx, "❤️");
+                    if (!checkWin()) setTimeout(aiMove, 500);
+                }
+            });
+        });
+
+        function makeMove(idx, symbol) {
+            board[idx] = symbol;
+            const cell = document.querySelector(`[data-index="${idx}"]`);
+            cell.innerText = symbol;
+            cell.style.color = symbol === "❤️" ? "var(--primary-red)" : "white";
+        }
+
+        function aiMove() {
+            let emptyCells = board.map((v, i) => v === "" ? i : null).filter(v => v !== null);
+            if (emptyCells.length > 0) {
+                let randomIdx = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+                makeMove(randomIdx, "💍");
+                checkWin();
+            }
+        }
+
+        function checkWin() {
+            for (let condition of winConditions) {
+                const [a, b, c] = condition;
+                if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+                    document.getElementById("ttt-status").innerText = `${board[a]} Wins!`;
+                    confetti({ particleCount: 100, spread: 70 });
+                    return true;
+                }
+            }
+            if (!board.includes("")) {
+                document.getElementById("ttt-status").innerText = "It's a Tie! ❤️";
+                return true;
+            }
+            return false;
+        }
+
+        function resetTTT() {
+            board = ["", "", "", "", "", "", "", "", ""];
+            document.querySelectorAll('.ttt-cell').forEach(cell => {
+                cell.innerText = "";
+                cell.classList.remove('won');
+            });
+            document.getElementById("ttt-status").innerText = "Your Turn, Queen! ❤️";
+        }
+
+        // Scroll Observer for Typewriter
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && entry.target.id === 'letters-section') {
+                    startTypewriter();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(document.getElementById('letters-section'));
+                      /* ========================================================================
+           JAVASCRIPT SECTION 10 (C): THE VISUAL SPECTACLE
+           ======================================================================== */
+
+        // 9. 3D POLAROID CAROUSEL ENGINE (HEAVY VAULT)
+        function initPolaroidVault() {
+            const carousel = document.getElementById('carousel-3d-heavy');
+            let rotationY = 0;
+
+            // Scroll-based rotation logic
+            window.addEventListener('wheel', (e) => {
+                rotationY += e.deltaY * 0.1;
+                carousel.style.transform = `rotateY(${rotationY}deg)`;
+            });
+
+            // Touch-based rotation for mobile
+            let touchStartX = 0;
+            window.addEventListener('touchstart', (e) => {
+                touchStartX = e.touches[0].clientX;
+            });
+
+            window.addEventListener('touchmove', (e) => {
+                let touchMoveX = e.touches[0].clientX;
+                let diff = touchStartX - touchMoveX;
+                rotationY -= diff * 0.5;
+                carousel.style.transform = `rotateY(${rotationY}deg)`;
+                touchStartX = touchMoveX;
+            });
+        }
+
+        // 10. FIREWORKS CANVAS ENGINE (THE GRAND FINALE)
+        function triggerMegaFireworks() {
+            const canvas = document.getElementById('fireworks-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            let particles = [];
+            const colors = ['#FF4F81', '#FF7EB3', '#ffffff', '#FFD700', '#FF0000'];
+
+            function createFirework(x, y) {
+                for (let i = 0; i < 50; i++) {
+                    particles.push({
+                        x: x,
+                        y: y,
+                        vx: (Math.random() - 0.5) * 10,
+                        vy: (Math.random() - 0.5) * 10,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        alpha: 1,
+                        size: Math.random() * 3 + 1
+                    });
+                }
+            }
+
+            function animateFireworks() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach((p, index) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.1; // gravity
+                    p.alpha -= 0.01;
+
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    if (p.alpha <= 0) particles.splice(index, 1);
+                });
+
+                if (particles.length > 0) requestAnimationFrame(animateFireworks);
+            }
+
+            // Burst initial fireworks
+            for(let i=0; i<5; i++) {
+                setTimeout(() => {
+                    createFirework(Math.random() * canvas.width, Math.random() * canvas.height * 0.5);
+                }, i * 500);
+            }
+            animateFireworks();
+            
+            // Trigger Confetti as well
+            confetti({
+                particleCount: 200,
+                spread: 160,
+                origin: { y: 0.6 }
+            });
+        }
+
+        // 11. AUDIO CONTROLLER LOGIC
+        function toggleAudio() {
+            const audio = document.getElementById("bg-audio");
+            const icon = document.getElementById("play-icon");
+            
+            if (audio.paused) {
+                audio.play().catch(e => console.log("User interaction required for audio"));
+                icon.innerText = "⏸";
+                gsap.to("#music-dock", { borderColor: "var(--primary-red)", duration: 0.5 });
+            } else {
+                audio.pause();
+                icon.innerText = "▶";
+                gsap.to("#music-dock", { borderColor: "var(--glass-border)", duration: 0.5 });
+            }
+        }
+
+        // 12. BIRTHDAY ARRIVAL HANDLER
+        function handleBirthdayArrival() {
+            const title = document.querySelector("#hero-sub");
+            title.innerText = "THE DAY IS FINALLY HERE!";
+            title.style.color = "gold";
+            triggerMegaFireworks();
+        }
+
+        // Initialize parallax and scroll triggers using GSAP
+        window.addEventListener('load', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Memory Cards Entrance
+            gsap.utils.toArray(".memory-card").forEach(card => {
+                gsap.to(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 80%",
+                        toggleActions: "play none none reverse"
+                    },
+                    opacity: 1,
+                    x: 0,
+                    rotateY: 0,
+                    duration: 1.5,
+                    ease: "expo.out"
+                });
+            });
+        });
+    </script>
+</body>
+                  </html>
+              
